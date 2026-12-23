@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://contact.franz-e.net; form-action https://contact.franz-e.net; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://contact.franz-e.net; frame-src https://challenges.cloudflare.com; form-action https://contact.franz-e.net; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Franz R. | Security and DevOps engineering</title>
 <meta name="description" content="Freelance security, DevOps and solutions architecture, based in Austin, Texas.">
@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://www.franz-e.net/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-  <script type="module" crossorigin src="/assets/index-DCOr53OE.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-tdvUJM_H.css">
+  <script type="module" crossorigin src="/assets/index-Al1fq-2Q.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CEtErmmX.css">
 </head>
 <body>
 <a class="skip" href="#contact">Skip to contact</a>
@@ -182,6 +182,8 @@
       </select>
       <label for="f-message">Message</label>
       <textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea>
+      <!-- Public Turnstile site key. The check is off while this is empty. -->
+      <div class="human" data-sitekey=""></div>
       <button class="btn btn-primary" type="submit">Send message</button>
       <p class="status" role="status"></p>
     </form>
