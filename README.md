@@ -1,12 +1,17 @@
-# [Franz Portfolio](https://franz-e.net)
+# [franz-e.net](https://www.franz-e.net)
 
 ![Deployment Status](https://github.com/franz-net/franz-net.github.io/workflows/pages-ci/badge.svg)
 
-This page is being developed in React and automatically deploying to Github Pages using Github Actions.
+Personal site. Static HTML and CSS, with a three.js scene that loads after the page is readable.
 
-## Dependencies
+- `index.html`: all the copy
+- `src/style.css`: styling
+- `src/main.js`: facet switching and the checks that decide whether to load the scene
+- `src/scene.js`: the 3D objects
 
-- Tailwind CSS
-- gh-pages
-- React
-- Framer Motion
+```sh
+npm install
+npm run dev
+```
+
+Pushing to `main` builds the site and publishes it to the `gh-pages` branch. Pull requests are only built.
