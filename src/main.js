@@ -1,9 +1,11 @@
+import './contact.js';
+
 const buttons = [...document.querySelectorAll('[data-facet]')];
 const articles = [...document.querySelectorAll('.readout article')];
 const screen = document.querySelector('.screen');
 const canvas = document.getElementById('scene');
 
-let current = 'infra';
+let current = 'security';
 let scene = null;
 
 function select(key) {

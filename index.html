@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Franz R. | Solutions architecture, DevOps and security</title>
-<meta name="description" content="Freelance solutions architecture, DevOps and security engineering, based in Austin, Texas.">
+<title>Franz R. | Security and DevOps engineering</title>
+<meta name="description" content="Freelance security, DevOps and solutions architecture, based in Austin, Texas.">
 <meta name="theme-color" content="#1b2027">
 <link rel="canonical" href="https://www.franz-e.net/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.franz-e.net/">
-<meta property="og:title" content="Franz R. | Solutions architecture, DevOps and security">
-<meta property="og:description" content="Freelance architecture, pipelines and security hardening.">
+<meta property="og:title" content="Franz R. | Security and DevOps engineering">
+<meta property="og:description" content="Freelance security hardening, pipelines and architecture.">
 <meta property="og:image" content="https://www.franz-e.net/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
@@ -24,6 +24,7 @@
   <p class="mark">Franz R.</p>
   <nav aria-label="Main">
     <a href="#work">Services</a>
+    <a href="#apps">Apps</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -31,8 +32,8 @@
 <main>
   <section class="hero">
     <div class="pitch">
-      <h1>I build the parts that break at 3am, so they don't.</h1>
-      <p class="lede">Freelance architecture, pipelines and security hardening for teams shipping faster than their infrastructure can keep up.</p>
+      <h1>Secure systems that stay up at 3am.</h1>
+      <p class="lede">I'm a solutions architect and DevOps engineer with a focus on cybersecurity. I help teams lock down what they run and ship it without drama.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#contact">Start a project</a>
         <a class="btn" href="#work">See what I do</a>
@@ -45,7 +46,8 @@
       </div>
 
       <div class="dock" role="group" aria-label="What I do, at work and outside it">
-        <button data-facet="infra" aria-pressed="true">Infrastructure</button>
+        <button data-facet="security" aria-pressed="true">Security</button>
+        <button data-facet="devops" aria-pressed="false">DevOps</button>
         <button data-facet="web" aria-pressed="false">Web apps</button>
         <button data-facet="mobile" aria-pressed="false">Mobile</button>
         <button data-facet="markets" aria-pressed="false">Markets</button>
@@ -55,17 +57,21 @@
       </div>
 
       <div class="readout" aria-live="polite">
-        <article id="infra" class="on">
-          <h2>Infrastructure</h2>
-          <p>The main job: solutions architecture and DevOps, with a focus on security. Everything else on this panel is what I do around it.</p>
+        <article id="security" class="on">
+          <h2>Security</h2>
+          <p>The thread through all my work: who can get in, what they can reach, and how you find out when something is wrong.</p>
+        </article>
+        <article id="devops">
+          <h2>DevOps</h2>
+          <p>Pipelines, containers and deploys that check the build before it ships, so releasing is a routine and not an event.</p>
         </article>
         <article id="web">
           <h2>Web apps</h2>
-          <p>I build whole products, from the data model and sign-in through to the deploy. It keeps my infrastructure advice honest.</p>
+          <p>I build whole products, from the data model and sign-in through to the deploy. <a href="#apps">Roundtrip and Chalkwall</a> are two of them.</p>
         </article>
         <article id="mobile">
           <h2>Mobile</h2>
-          <p>I make phone apps too. Small screens are a good cure for features nobody needs.</p>
+          <p>I built <a href="#apps">Bruce Wine</a>, an iOS app that reads a restaurant wine list and picks one bottle.</p>
         </article>
         <article id="markets">
           <h2>Markets</h2>
@@ -73,7 +79,7 @@
         </article>
         <article id="games">
           <h2>Games</h2>
-          <p>I play them, and I made a small one: <a href="https://www.franz-e.net/tic-tac-toe/">a retro tic-tac-toe</a> with 80s and 90s references and a few easter eggs.</p>
+          <p>I play them and I make them. Try <a href="https://space-tag.franz-e.net">SpaceTag</a> with friends, or my <a href="https://www.franz-e.net/tic-tac-toe/">retro tic-tac-toe</a> on your own.</p>
         </article>
         <article id="oven">
           <h2>Baking</h2>
@@ -91,25 +97,95 @@
     <h2>What I can do for you</h2>
     <div class="jobs">
       <div>
-        <h3>Architecture review</h3>
-        <p>I read the system you have, write down where it is likely to fail first, and give you an ordered plan to fix it.</p>
-      </div>
-      <div>
-        <h3>Platform and pipeline work</h3>
-        <p>Builds, deploys, environments and the glue between them, made repeatable and handed over with documentation.</p>
-      </div>
-      <div>
         <h3>Security hardening</h3>
         <p>Threat modeling, identity and access, and detection and response for the systems you already run.</p>
+      </div>
+      <div>
+        <h3>DevOps and pipelines</h3>
+        <p>Builds, deploys, environments and secrets, made repeatable and handed over with documentation.</p>
+      </div>
+      <div>
+        <h3>Architecture review</h3>
+        <p>I read the system you have, write down where it is likely to fail or be attacked first, and give you an ordered plan to fix it.</p>
       </div>
     </div>
   </section>
 
+  <section class="apps" id="apps">
+    <h2>Apps I've built, and how they're protected</h2>
+    <div class="app">
+      <div>
+        <h3>Bruce Wine</h3>
+        <p class="kind">iOS app</p>
+      </div>
+      <div>
+        <p>Photograph a restaurant wine list and get one bottle, the reasons it suits your meal, and a sentence to say to the waiter.</p>
+        <p class="links"><a href="https://www.franz-e.net/bruce-wine-site/">About Bruce Wine</a></p>
+      </div>
+      <p class="guard"><strong>Security</strong> Photos never leave the phone. The list is read on the device, only the text is sent, and there are no accounts or trackers.</p>
+    </div>
+    <div class="app">
+      <div>
+        <h3>Chalkwall</h3>
+        <p class="kind">Web app, invite only for now</p>
+      </div>
+      <div>
+        <p>A guided workout tracker. It logs every set, runs the rest and circuit timers, and keeps working when the gym has no signal.</p>
+        <p class="links"><a href="https://chalkwall.app">Visit Chalkwall</a></p>
+      </div>
+      <p class="guard"><strong>Security</strong> Workout logs are treated as health data. Sign-in is rate limited, passwords are hashed, and a strict content security policy limits what the page can run.</p>
+    </div>
+    <div class="app">
+      <div>
+        <h3>Roundtrip</h3>
+        <p class="kind">Web app, private</p>
+      </div>
+      <div>
+        <p>Trip planning for families and friends: a shared day-by-day plan, voting on places, packing lists and time zones that stay correct. In English and Spanish.</p>
+      </div>
+      <p class="guard"><strong>Security</strong> Privacy is enforced inside the database with row-level security, so a bug in the interface can't show one group another group's trip.</p>
+    </div>
+    <div class="app">
+      <div>
+        <h3>SpaceTag</h3>
+        <p class="kind">Multiplayer browser game</p>
+      </div>
+      <div>
+        <p>A social deduction game for young kids, built because my son wanted to play Among Us. Friends join with a four-letter code, and bots fill the empty seats.</p>
+        <p class="links"><a href="https://space-tag.franz-e.net">Play SpaceTag</a> <a href="https://github.com/franz-net/space-tag">Read the code</a></p>
+      </div>
+      <p class="guard"><strong>Security</strong> No free-text chat, accounts, ads or purchases. Every push is built and checked before the pipeline deploys it.</p>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
-    <h2>Tell me what's breaking</h2>
-    <p>A few lines about the system, the timeline and the budget is enough to start.</p>
-    <!-- Add a direct email link here before publishing. -->
-    <p><a class="btn btn-primary" href="https://github.com/franz-net">Find me on GitHub</a></p>
+    <div>
+      <h2>Tell me what you're running</h2>
+      <p>A few lines about the system, the timeline and the budget is enough to start.</p>
+      <p>You can also <a href="https://github.com/franz-net">find me on GitHub</a>.</p>
+    </div>
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Public Web3Forms key. It stands in for the inbox address, which is never in this repo. -->
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="New message from franz-e.net">
+      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required maxlength="100">
+      <label for="f-email">Your email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="f-topic">What do you need?</label>
+      <select id="f-topic" name="topic">
+        <option>Security hardening</option>
+        <option>DevOps and pipelines</option>
+        <option>Architecture review</option>
+        <option>An app built</option>
+        <option>Something else</option>
+      </select>
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
   </section>
 </main>
 

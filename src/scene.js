@@ -1,7 +1,7 @@
 import {
   AmbientLight, BoxGeometry, CylinderGeometry, DirectionalLight, Group, Mesh,
   MeshStandardMaterial, PerspectiveCamera, Raycaster, Scene, SphereGeometry,
-  Vector2, WebGLRenderer,
+  TorusGeometry, Vector2, WebGLRenderer,
 } from 'three';
 
 const mat = (color) => new MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.2, flatShading: true });
@@ -20,7 +20,12 @@ const cyl = (r1, r2, h, m, x = 0, y = 0, z = 0, seg = 20) => {
 const group = (...parts) => new Group().add(...parts);
 
 const builders = {
-  infra() { // three rack units
+  security() { // padlock
+    const shackle = new Mesh(new TorusGeometry(0.36, 0.09, 10, 24, Math.PI), METAL); shackle.position.y = 0.38;
+    const hole = cyl(0.12, 0.12, 0.5, DEEP, 0, -0.18, 0, 16); hole.rotation.x = Math.PI / 2;
+    return group(shackle, cyl(0.09, 0.09, 0.3, METAL, -0.36, 0.26), cyl(0.09, 0.09, 0.3, METAL, 0.36, 0.26), box(1.1, 0.85, 0.42, AMBER, 0, -0.28), hole, box(0.09, 0.26, 0.5, DEEP, 0, -0.34));
+  },
+  devops() { // three rack units
     const g = new Group();
     for (let i = 0; i < 3; i++) {
       const y = (i - 1) * 0.42;
@@ -60,7 +65,7 @@ const builders = {
     return group(body, box(0.42, 0.06, 2.3, AMBER, 0.25, 0.2), box(0.26, 0.05, 0.8, AMBER, -0.82, 0.05), box(0.26, 0.45, 0.05, AMBER, -0.84, 0.25), box(0.4, 0.16, 0.26, DEEP, 0.3, 0.12), box(0.04, 0.8, 0.08, DEEP, 0.98));
   },
 };
-const tilt = { oven: 0.45, flight: 0.45, infra: 0.25, games: -0.15 };
+const tilt = { oven: 0.45, flight: 0.45, devops: 0.25, games: -0.15 };
 
 export function createScene(canvas, { still, onPick }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -79,9 +84,9 @@ export function createScene(canvas, { still, onPick }) {
     return g;
   });
 
-  let active = 'infra', hovered = null, raf = 0, t = 0, onScreen = true;
+  let active = 'security', hovered = null, raf = 0, t = 0, onScreen = true;
 
-  // One wide row on desktop, two rows on narrow screens.
+  // Two rows of four.
   function layout() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -93,7 +98,7 @@ export function createScene(canvas, { still, onPick }) {
     camera.updateProjectionMatrix();
     nodes.forEach((n, i) => {
       const top = i < 4;
-      n.userData.x = top ? (i - 1.5) * 2.1 : (i - 5) * 2.1;
+      n.userData.x = ((i % 4) - 1.5) * 2.1;
       n.userData.y = top ? 1.05 : -1.05;
     });
     draw(still);
