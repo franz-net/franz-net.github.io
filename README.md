@@ -29,6 +29,7 @@ Railway settings: root directory `/server`, health check path `/healthz`, and th
 | `RESEND_API_KEY` | A Resend key with sending access only |
 | `MAIL_FROM` | A sender on a domain verified in Resend |
 | `MAIL_TO` | The inbox that receives messages. Never commit it: this repo is public |
+| `TURNSTILE_SECRET` | Cloudflare Turnstile secret key. Turns the human check on. Set it only after the matching site key is live in `index.html` |
 | `ALLOWED_ORIGINS` | Optional. Defaults to the live site |
 
 Run the tests with `cd server && npm test`.

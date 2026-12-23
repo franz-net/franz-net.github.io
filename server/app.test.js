@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp, resendSender } from './app.js';
+import { createApp, resendSender, turnstileVerifier } from './app.js';
 
 const ORIGIN = 'https://www.franz-e.net';
 const good = { name: 'Ana', email: 'ana@example.com', topic: 'Security hardening', message: 'Hello' };
@@ -77,4 +77,26 @@ test('calls Resend with the visitor as reply-to', async () => {
   assert.equal(call.url, 'https://api.resend.com/emails');
   assert.equal(body.reply_to, good.email);
   assert.deepEqual(body.to, ['me@b.co']);
+});
+
+test('with Turnstile on, only verified visitors get through', async (t) => {
+  const { post, sent } = await run(t, { perIp: 99, verify: async (token) => token === 'ok' });
+  assert.equal((await post(good)).status, 403);
+  assert.equal((await post({ ...good, 'cf-turnstile-response': 'fake' })).status, 403);
+  assert.equal(sent.length, 0);
+  assert.equal((await post({ ...good, 'cf-turnstile-response': 'ok' })).status, 200);
+  assert.deepEqual(sent, [good]);
+});
+
+test('sends nothing when Cloudflare cannot be reached', async (t) => {
+  const { post, sent } = await run(t, { verify: async () => { throw new Error('timeout'); } });
+  assert.equal((await post(good)).status, 502);
+  assert.equal(sent.length, 0);
+});
+
+test('Turnstile needs success from the right site', async () => {
+  const check = (answer) => turnstileVerifier({ secret: 's', hostnames: ['www.franz-e.net'], fetch: async () => ({ json: async () => answer }) })('token', '1.1.1.1');
+  assert.equal(await check({ success: true, hostname: 'www.franz-e.net' }), true);
+  assert.equal(await check({ success: true, hostname: 'evil.example' }), false);
+  assert.equal(await check({ success: false, 'error-codes': ['timeout-or-duplicate'] }), false);
 });

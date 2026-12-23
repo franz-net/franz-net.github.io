@@ -73,6 +73,7 @@ select{height:2.9rem}
 .trap{position:absolute;left:-9999px;width:1px}
 form .btn{justify-self:start;margin-top:1rem;cursor:pointer;border-radius:0}
 form .btn:disabled{opacity:.6;cursor:default}
+.human:not(:empty){margin-top:1rem}
 .contact .status{color:var(--ink);min-height:1.6em;max-width:none}
 footer{padding:1.25rem var(--gutter);color:var(--dim);font-size:.9rem}
 footer p{margin:0}

@@ -12,11 +12,12 @@ const csp = {
         .map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`);
       const policy = [
         "default-src 'none'",
-        `script-src 'self' ${hashes.join(' ')}`,
+        `script-src 'self' https://challenges.cloudflare.com ${hashes.join(' ')}`,
         "style-src 'self'",
         "font-src 'self'",
         "img-src 'self' data:",
         'connect-src https://contact.franz-e.net',
+        'frame-src https://challenges.cloudflare.com',
         'form-action https://contact.franz-e.net',
         "base-uri 'none'",
       ].join('; ');

@@ -37,7 +37,7 @@ async function readBody(req) {
 // One line only, so nothing typed into the form can add email headers.
 const line = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '');
 
-export function createApp({ send, origins, now = Date.now, perIp = 5, perDay = 50 }) {
+export function createApp({ send, verify, origins, now = Date.now, perIp = 5, perDay = 50 }) {
   const ipLimit = limiter(perIp, HOUR, now);
   const dayLimit = limiter(perDay, 24 * HOUR, now);
 
@@ -84,6 +84,9 @@ export function createApp({ send, origins, now = Date.now, perIp = 5, perDay = 5
       if (!name || !EMAIL.test(email) || !message || message.length > 5000) {
         return reply(400, { error: 'Check your name, email and message, then try again.' });
       }
+      if (verify && !(await verify(line(body['cf-turnstile-response'], 2048), clientIp(req)))) {
+        return reply(403, { error: "We couldn't confirm you're human. Reload the page and try again." });
+      }
       if (!dayLimit('all')) return reply(429, { error: 'The form is busy today. Try again tomorrow.' });
 
       await send({ name, email, topic, message });
@@ -93,6 +96,22 @@ export function createApp({ send, origins, now = Date.now, perIp = 5, perDay = 5
       if (!res.headersSent) reply(502, { error: "Your message wasn't sent. Try again in a few minutes." });
     }
   });
+}
+
+// Asks Cloudflare whether the visitor passed the check. Any doubt counts as a no.
+export function turnstileVerifier({ secret, hostnames, fetch = globalThis.fetch }) {
+  return async (token, ip) => {
+    if (!token) return false;
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const data = await res.json();
+    if (!data.success) console.warn('turnstile refused:', (data['error-codes'] ?? []).join(', '));
+    return data.success === true && hostnames.includes(data.hostname);
+  };
 }
 
 export function resendSender({ apiKey, from, to, fetch = globalThis.fetch }) {
