@@ -17,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
+        working-directory: server
       - run: npm run build
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

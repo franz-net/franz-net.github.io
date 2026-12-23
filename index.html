@@ -164,11 +164,8 @@
       <p>A few lines about the system, the timeline and the budget is enough to start.</p>
       <p>You can also <a href="https://github.com/franz-net">find me on GitHub</a>.</p>
     </div>
-    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-      <!-- Public Web3Forms key. It stands in for the inbox address, which is never in this repo. -->
-      <input type="hidden" name="access_key" value="">
-      <input type="hidden" name="subject" value="New message from franz-e.net">
-      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="contact-form" action="https://contact.franz-e.net/contact" method="POST">
+      <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="f-name">Name</label>
       <input id="f-name" name="name" autocomplete="name" required maxlength="100">
       <label for="f-email">Your email</label>

@@ -16,8 +16,8 @@ const csp = {
         "style-src 'self'",
         "font-src 'self'",
         "img-src 'self' data:",
-        'connect-src https://api.web3forms.com',
-        'form-action https://api.web3forms.com',
+        'connect-src https://contact.franz-e.net',
+        'form-action https://contact.franz-e.net',
         "base-uri 'none'",
       ].join('; ');
       return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${policy}">`);
