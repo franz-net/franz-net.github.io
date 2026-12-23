@@ -5,7 +5,7 @@ import {
 } from 'three';
 
 const mat = (color) => new MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.2, flatShading: true });
-const METAL = mat(0xa9b4c0), AMBER = mat(0xe8b45c), DEEP = mat(0x4a5666), GREEN = mat(0x6fbf8f), PINK = mat(0xe39aa8), CREAM = mat(0xf3e6cf);
+const METAL = mat(0xa9b4c0), AMBER = mat(0xe8b45c), DEEP = mat(0x4a5666), GREEN = mat(0x6fbf8f), PINK = mat(0xe39aa8);
 
 const box = (w, h, d, m, x = 0, y = 0, z = 0) => {
   const b = new Mesh(new BoxGeometry(w, h, d), m);
@@ -33,6 +33,12 @@ const builders = {
     }
     return g;
   },
+  ai() { // robot head
+    const bulb = new Mesh(new SphereGeometry(0.12, 14, 10), GREEN); bulb.position.y = 0.88;
+    const g = group(box(1.25, 0.95, 0.8, METAL), box(1.02, 0.62, 0.86, DEEP, 0, 0.04), cyl(0.04, 0.04, 0.32, METAL, 0, 0.62), bulb, box(0.14, 0.4, 0.4, AMBER, -0.7), box(0.14, 0.4, 0.4, AMBER, 0.7), box(0.46, 0.07, 0.92, AMBER, 0, -0.14), box(0.5, 0.2, 0.5, DEEP, 0, -0.57));
+    [-0.24, 0.24].forEach((x) => { const eye = cyl(0.11, 0.11, 0.92, GREEN, x, 0.14, 0, 16); eye.rotation.x = Math.PI / 2; g.add(eye); });
+    return g;
+  },
   web: () => group( // browser window
     box(1.7, 1.2, 0.12, DEEP), box(1.7, 0.22, 0.16, AMBER, 0, 0.49), box(0.45, 0.65, 0.17, METAL, -0.5, -0.1), box(0.85, 0.65, 0.17, METAL, 0.27, -0.1),
   ),
@@ -54,18 +60,12 @@ const builders = {
     });
     return g;
   },
-  oven() { // macaron
-    const shell = new SphereGeometry(0.78, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
-    const top = new Mesh(shell, PINK); top.scale.y = 0.55; top.position.y = 0.2;
-    const bottom = new Mesh(shell, PINK); bottom.scale.y = 0.55; bottom.rotation.x = Math.PI; bottom.position.y = -0.2;
-    return group(top, bottom, cyl(0.82, 0.82, 0.09, PINK, 0, 0.16), cyl(0.82, 0.82, 0.09, PINK, 0, -0.16), cyl(0.7, 0.7, 0.26, CREAM));
-  },
   flight() { // light aircraft
     const body = cyl(0.2, 0.09, 1.9, METAL, 0, 0, 0, 12); body.rotation.z = -Math.PI / 2;
     return group(body, box(0.42, 0.06, 2.3, AMBER, 0.25, 0.2), box(0.26, 0.05, 0.8, AMBER, -0.82, 0.05), box(0.26, 0.45, 0.05, AMBER, -0.84, 0.25), box(0.4, 0.16, 0.26, DEEP, 0.3, 0.12), box(0.04, 0.8, 0.08, DEEP, 0.98));
   },
 };
-const tilt = { oven: 0.45, flight: 0.45, devops: 0.25, games: -0.15 };
+const tilt = { flight: 0.45, devops: 0.25, games: -0.15 };
 
 export function createScene(canvas, { still, onPick }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
