@@ -2,7 +2,7 @@ import http from 'node:http';
 
 const MAX_BODY = 16 * 1024;
 const HOUR = 3600_000;
-const TOPICS = ['Security hardening', 'DevOps and pipelines', 'Architecture review', 'An app built', 'Something else'];
+const TOPICS = ['Security hardening', 'DevOps and pipelines', 'Architecture review', 'AI workflows', 'An app built', 'Something else'];
 const EMAIL = /^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:]+$/;
 
 // Allows `max` hits per key in each window. Kept in memory, so it resets on deploy.
